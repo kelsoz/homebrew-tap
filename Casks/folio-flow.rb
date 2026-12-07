@@ -1,6 +1,6 @@
 cask "folio-flow" do
-  version "0.5.1-build.34.1"
-  sha256 "90d1651a18e0f91a24913f285042e8580528214d24c3d7296f2fff6513ff7164"
+  version "0.5.1-build.37.2"
+  sha256 "8c4ba8f5bf7f19220f46ebebc22661e8411eb2ca6d961dd61b70a33e11cdfd7b"
 
   url "https://github.com/kelsoz/Folio-Flow/releases/download/v#{version}/Folio-Flow-v#{version}-macOS-Universal.zip"
   name "Folio Flow"
