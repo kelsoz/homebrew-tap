@@ -13,14 +13,14 @@ cask "folio-flow" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Folio Flow.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args:         ["-cr", "#{appdir}/Folio Flow.app"],
-                   must_succeed: false
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:         ["-cr", "{{appdir}}/Folio Flow.app"],
+        must_succeed: false
   end
 
   zap trash: [
