@@ -23,7 +23,7 @@ brew upgrade --cask folio-flow
 
 ## Gatekeeper Note
 
-Folio Flow is ad-hoc signed (not notarized with an Apple Developer ID). This cask runs `xattr -cr` automatically in `postflight` after installation. If macOS Gatekeeper still prompts on first launch, run:
+Folio Flow is ad-hoc signed (not notarized with an Apple Developer ID). This cask runs `xattr -cr` automatically in `postflight_steps` after installation. If macOS Gatekeeper still prompts on first launch, run:
 
 ```bash
 xattr -cr "/Applications/Folio Flow.app"
