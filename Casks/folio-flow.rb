@@ -1,6 +1,6 @@
 cask "folio-flow" do
-  version "0.5.6"
-  sha256 "a1121e65ec50fb6e4b2971691652f0cc4b6e4980293a013572f2fe7fc954774f"
+  version "0.5.7"
+  sha256 "d94d83afcf7351a674e16dfd1aaca062895d6207d68be1895650336b7297121e"
 
   url "https://github.com/kelsoz/Folio-Flow/releases/download/v#{version}/Folio-Flow-v#{version}-macOS-Universal.zip"
   name "Folio Flow"
@@ -18,9 +18,12 @@ cask "folio-flow" do
   app "Folio Flow.app"
 
   postflight_steps do
-    run "/usr/bin/xattr",
-        args:         ["-cr", "{{appdir}}/Folio Flow.app"],
-        must_succeed: false
+    on_macos do
+      run "/usr/bin/xattr",
+          args:           ["-cr", "{{appdir}}/Folio Flow.app"],
+          writable_paths: ["{{appdir}}/Folio Flow.app"],
+          must_succeed:   false
+    end
   end
 
   zap trash: [
